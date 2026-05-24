@@ -1,0 +1,118 @@
+[
+  {
+    "id": "urban_crosswalk_occlusion",
+    "name": "Urban Crosswalk With Occlusion",
+    "description": "A sidewalk robot approaches a crosswalk where parked vehicles create partial occlusion.",
+    "grid_size": [40, 40],
+    "robot_position": [5, 6],
+    "target_point": [34, 32],
+    "ground_truth_obstacles": [
+      {"label": "parked_van", "x": 15, "y": 18, "w": 5, "h": 8},
+      {"label": "pedestrian", "x": 23, "y": 25, "w": 2, "h": 3},
+      {"label": "traffic_cone", "x": 29, "y": 13, "w": 2, "h": 2}
+    ],
+    "uncertain_regions": [
+      {"label": "behind_parked_van", "x": 18, "y": 21, "w": 8, "h": 9},
+      {"label": "far_crosswalk", "x": 28, "y": 27, "w": 6, "h": 5}
+    ],
+    "free_space_regions": [
+      {"label": "near_lane", "x": 3, "y": 4, "w": 17, "h": 8},
+      {"label": "crosswalk_corridor", "x": 20, "y": 29, "w": 15, "h": 5},
+      {"label": "left_sidewalk", "x": 4, "y": 15, "w": 8, "h": 18}
+    ],
+    "predicted_obstacles": {
+      "object_only_baseline": [
+        {"label": "parked_van", "x": 15, "y": 18, "w": 5, "h": 8},
+        {"label": "traffic_cone", "x": 29, "y": 13, "w": 2, "h": 2}
+      ],
+      "bev_occupancy_grid": [
+        {"label": "parked_van", "x": 14, "y": 18, "w": 6, "h": 8},
+        {"label": "pedestrian", "x": 23, "y": 25, "w": 2, "h": 3},
+        {"label": "false_positive_shadow", "x": 10, "y": 24, "w": 2, "h": 3}
+      ],
+      "uncertainty_aware_risk_map": [
+        {"label": "parked_van", "x": 15, "y": 18, "w": 5, "h": 8},
+        {"label": "pedestrian", "x": 23, "y": 25, "w": 2, "h": 3},
+        {"label": "traffic_cone", "x": 29, "y": 13, "w": 2, "h": 2}
+      ]
+    }
+  },
+  {
+    "id": "campus_path_dynamic_obstacles",
+    "name": "Campus Path With Dynamic Obstacles",
+    "description": "A delivery robot navigates a campus walkway with bikes, pedestrians, and vegetation boundaries.",
+    "grid_size": [40, 40],
+    "robot_position": [6, 30],
+    "target_point": [34, 7],
+    "ground_truth_obstacles": [
+      {"label": "bike_rack", "x": 12, "y": 20, "w": 7, "h": 3},
+      {"label": "pedestrian_group", "x": 22, "y": 14, "w": 4, "h": 4},
+      {"label": "tree_planter", "x": 30, "y": 22, "w": 4, "h": 6}
+    ],
+    "uncertain_regions": [
+      {"label": "motion_blur_area", "x": 19, "y": 10, "w": 10, "h": 8},
+      {"label": "vegetation_edge", "x": 28, "y": 20, "w": 7, "h": 10}
+    ],
+    "free_space_regions": [
+      {"label": "near_walkway", "x": 4, "y": 27, "w": 12, "h": 7},
+      {"label": "central_path", "x": 15, "y": 17, "w": 16, "h": 4},
+      {"label": "target_approach", "x": 28, "y": 6, "w": 8, "h": 6}
+    ],
+    "predicted_obstacles": {
+      "object_only_baseline": [
+        {"label": "bike_rack", "x": 12, "y": 20, "w": 7, "h": 3},
+        {"label": "tree_planter", "x": 30, "y": 22, "w": 4, "h": 6}
+      ],
+      "bev_occupancy_grid": [
+        {"label": "bike_rack", "x": 12, "y": 20, "w": 7, "h": 3},
+        {"label": "pedestrian_group", "x": 21, "y": 14, "w": 5, "h": 4},
+        {"label": "tree_planter", "x": 30, "y": 21, "w": 4, "h": 7}
+      ],
+      "uncertainty_aware_risk_map": [
+        {"label": "bike_rack", "x": 12, "y": 20, "w": 7, "h": 3},
+        {"label": "pedestrian_group", "x": 22, "y": 14, "w": 4, "h": 4},
+        {"label": "tree_planter", "x": 30, "y": 22, "w": 4, "h": 6},
+        {"label": "possible_hidden_pedestrian", "x": 27, "y": 12, "w": 2, "h": 3}
+      ]
+    }
+  },
+  {
+    "id": "service_road_blind_turn",
+    "name": "Service Road Blind Turn",
+    "description": "An autonomous platform follows a service road where a bend and roadside objects create uncertain space.",
+    "grid_size": [40, 40],
+    "robot_position": [7, 34],
+    "target_point": [32, 6],
+    "ground_truth_obstacles": [
+      {"label": "maintenance_cart", "x": 17, "y": 23, "w": 5, "h": 4},
+      {"label": "barrier", "x": 25, "y": 17, "w": 8, "h": 2},
+      {"label": "worker", "x": 30, "y": 10, "w": 2, "h": 3}
+    ],
+    "uncertain_regions": [
+      {"label": "blind_turn", "x": 24, "y": 6, "w": 11, "h": 10},
+      {"label": "sensor_dropout", "x": 13, "y": 18, "w": 7, "h": 8}
+    ],
+    "free_space_regions": [
+      {"label": "road_start", "x": 5, "y": 30, "w": 10, "h": 7},
+      {"label": "road_mid", "x": 13, "y": 22, "w": 14, "h": 5},
+      {"label": "road_exit", "x": 27, "y": 5, "w": 7, "h": 8}
+    ],
+    "predicted_obstacles": {
+      "object_only_baseline": [
+        {"label": "maintenance_cart", "x": 17, "y": 23, "w": 5, "h": 4},
+        {"label": "barrier", "x": 25, "y": 17, "w": 8, "h": 2}
+      ],
+      "bev_occupancy_grid": [
+        {"label": "maintenance_cart", "x": 16, "y": 23, "w": 6, "h": 4},
+        {"label": "barrier", "x": 25, "y": 17, "w": 8, "h": 2},
+        {"label": "worker", "x": 30, "y": 10, "w": 2, "h": 3}
+      ],
+      "uncertainty_aware_risk_map": [
+        {"label": "maintenance_cart", "x": 17, "y": 23, "w": 5, "h": 4},
+        {"label": "barrier", "x": 25, "y": 17, "w": 8, "h": 2},
+        {"label": "worker", "x": 30, "y": 10, "w": 2, "h": 3},
+        {"label": "possible_vehicle_at_turn", "x": 28, "y": 8, "w": 4, "h": 4}
+      ]
+    }
+  }
+]
